@@ -1,0 +1,167 @@
+---
+// Six illustrative uses. Each "plate" is drawn in HTML/CSS; none of these services exist.
+const uses = [
+  { id: 'sport', tab: 'Live sport', path: '/sport', title: 'Match day lives here', who: 'Sports broadcasters, leagues and rights holders.' },
+  { id: 'screen', tab: 'TV and film', path: '/tonight', title: 'What are we watching?', who: 'Broadcasters, studios and on-demand services.' },
+  { id: 'audio', tab: 'Music and radio', path: '/listen', title: 'Press play on anything', who: 'Radio groups, music services and podcast networks.' },
+  { id: 'guide', tab: 'Service comparison', path: '/compare', title: 'Which service has it?', who: 'Broadband and telecoms providers, comparison and review publishers.' },
+  { id: 'events', tab: 'Business video', path: '/live', title: 'Your event, broadcast', who: 'Webinar, conference and live-event platforms.' },
+  { id: 'learn', tab: 'Education', path: '/lectures', title: 'Every lecture, on demand', who: 'Education technology, universities and training companies.' },
+];
+---
+<div class="uses" data-uses>
+  <div class="tabs" role="tablist" aria-label="Imagined uses for the name">
+    {uses.map((u, i) => (
+      <button type="button" role="tab" id={`tab-${u.id}`} aria-controls={`plate-${u.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{u.tab}</button>
+    ))}
+  </div>
+
+  {uses.map((u) => (
+    <figure class={`plate plate-${u.id}`} id={`plate-${u.id}`} role="tabpanel" aria-labelledby={`tab-${u.id}`}>
+      <div class="screen" aria-hidden="true">
+        <div class="bar"><span class="addr">streaming.co.uk<b>{u.path}</b></span></div>
+        <div class="page">
+          <p class="head">{u.title}</p>
+          {u.id === 'sport' && (
+            <div class="art score">
+              <span>Rovers</span><strong>2 : 1</strong><span>United</span>
+              <i>Live, 74 minutes</i>
+            </div>
+          )}
+          {u.id === 'screen' && (
+            <div class="art posters">
+              {['The Long Tide', 'Night Shift', 'Orbit', 'Small Hours', 'Harbour'].map((t) => <span>{t}</span>)}
+            </div>
+          )}
+          {u.id === 'audio' && (
+            <div class="art wave">
+              {Array.from({ length: 48 }, (_, i) => <i style={`--h:${18 + Math.round(Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 82)}%`} />)}
+            </div>
+          )}
+          {u.id === 'guide' && (
+            <table class="art grid">
+              <tr><th></th><th>Sport</th><th>Films</th><th>Kids</th></tr>
+              <tr><td>Service A</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+              <tr><td>Service B</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td>Service C</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+            </table>
+          )}
+          {u.id === 'events' && (
+            <div class="art stage">
+              <div class="speaker"><i /><b /></div>
+              <ul><li>09:30 Opening address</li><li>10:15 Product launch</li><li>11:00 Questions, live</li></ul>
+            </div>
+          )}
+          {u.id === 'learn' && (
+            <div class="art lecture">
+              <div class="slide"><i /><i /><i /></div>
+              <p>"…so the signal is split into small segments, and each one is sent as it's needed."</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <figcaption>
+        <strong>{u.tab}</strong>
+        <span>{u.who}</span>
+        <small>Illustration. No such service is running.</small>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-uses]')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const plates = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+  const select = (i: number) => {
+    tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    plates.forEach((p, n) => { p.hidden = n !== i; });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (e) => {
+      const step: Record<string, number> = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in step)) return;
+      e.preventDefault();
+      const n = (step[e.key] + tabs.length) % tabs.length;
+      select(n); tabs[n].focus();
+    });
+  });
+  root.classList.add('ready');
+  select(0);
+</script>
+
+<style is:global>
+  .uses { display: grid; grid-template-columns: minmax(12rem, 1fr) 3.2fr; gap: 0 3rem; align-items: start; }
+  .tabs { display: none; grid-column: 1; grid-row: 1 / span 6; border-top: 1px solid var(--rule); }
+  .uses.ready .tabs { display: grid; }
+  .tabs button { font: inherit; font-size: 1.15rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 1rem .9rem; color: var(--ink); cursor: pointer; }
+  .tabs button:hover { background: #eef1fc; }
+  .tabs button[aria-selected='true'] { background: var(--blue); color: #fff; }
+  .plate { grid-column: 2; margin: 0 0 3rem; min-width: 0; }
+  .plate[hidden] { display: none; }
+  .uses.ready .plate:not([hidden]) { animation: hang .45s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes hang { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .screen { --bg: #0d3b2a; --fg: #fff; --hi: #ffce3a; background: var(--bg); color: var(--fg); aspect-ratio: 16 / 10; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; }
+  .bar { background: #fff; color: #111; padding: 1.6cqw 2.4cqw; border-bottom: 1px solid var(--rule); }
+  .addr { font-size: max(13px, 2.3cqw); }
+  .addr b { color: var(--blue); }
+  .page { flex: 1; padding: 4cqw 5cqw; display: flex; flex-direction: column; justify-content: space-between; gap: 2cqw; min-height: 0; }
+  .head { font-family: var(--display); font-size: 7.2cqw; line-height: 1.02; margin: 0; }
+  .art { font-size: 2.6cqw; }
+
+  .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4cqw; border-block: 2px solid #ffffff80; padding: 4cqw 0; font-size: 4cqw; }
+  .score strong { font-family: var(--display); font-weight: 400; font-size: 14cqw; line-height: 1; color: var(--hi); }
+  .score span:last-of-type { text-align: right; }
+  .score i { grid-column: 1 / -1; text-align: center; font-size: 2.6cqw; }
+
+  .plate-screen .screen { --bg: #14101f; }
+  .posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6cqw; height: 31cqw; }
+  .posters span { display: flex; align-items: flex-end; padding: 1.4cqw; font-family: var(--display); font-size: 2.7cqw; line-height: 1.1; background: linear-gradient(#c8324a, #3a0f2c); }
+  .posters span:nth-child(2) { background: linear-gradient(#2463b8, #0b1b3d); }
+  .posters span:nth-child(3) { background: radial-gradient(circle at 50% 35%, #ffce3a 0 22%, #b4571c 23%, #2a1408); }
+  .posters span:nth-child(4) { background: linear-gradient(160deg, #2f8f86, #0c2f33); }
+  .posters span:nth-child(5) { background: linear-gradient(#e0875a 45%, #1d3a5f 46%); }
+
+  .plate-audio .screen { --bg: #ffce3a; --fg: #171200; }
+  .wave { display: flex; align-items: center; gap: .7cqw; height: 26cqw; }
+  .wave i { flex: 1; height: var(--h); background: var(--fg); border-radius: 1cqw; }
+
+  .plate-guide .screen { --bg: #fff; --fg: #111a44; }
+  .plate-guide .screen { border: 1px solid var(--rule); }
+  .grid { width: 100%; border-collapse: collapse; font-size: 3cqw; }
+  .grid th, .grid td { border-bottom: 1px solid #c9cfe6; padding: 2.2cqw 1cqw; text-align: left; }
+
+  .plate-events .screen { --bg: #7a1f3d; }
+  .stage { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3cqw; height: 30cqw; }
+  .speaker { background: #2b0815; position: relative; overflow: hidden; }
+  .speaker i { position: absolute; width: 10cqw; height: 10cqw; border-radius: 50%; background: #f3b9a0; left: 50%; top: 5cqw; translate: -50% 0; }
+  .speaker b { position: absolute; width: 22cqw; height: 16cqw; border-radius: 11cqw 11cqw 0 0; background: #ffce3a; left: 50%; bottom: 0; translate: -50% 0; }
+  .stage ul { list-style: none; margin: 0; padding: 0; }
+  .stage li { border-bottom: 1px solid #ffffff55; padding: 2.6cqw 0; }
+
+  .plate-learn .screen { --bg: #e4ecff; --fg: #0c1440; }
+  .lecture { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; align-items: center; height: 30cqw; }
+  .slide { background: #17309f; height: 100%; padding: 4cqw; display: flex; align-items: flex-end; gap: 2cqw; }
+  .slide i { flex: 1; background: #fff; height: 40%; }
+  .slide i:nth-child(2) { height: 68%; }
+  .slide i:nth-child(3) { height: 100%; background: #ffce3a; }
+  .lecture p { font-family: var(--display); font-size: 3.8cqw; line-height: 1.25; margin: 0; }
+
+  figcaption { display: grid; gap: .25rem; padding-top: 1rem; }
+  figcaption strong { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
+  figcaption small { color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 760px) {
+    .uses { grid-template-columns: minmax(0, 1fr); }
+    .uses.ready .tabs { grid-row: auto; grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem; }
+    .tabs button { font-size: 1rem; }
+    .plate { grid-column: 1; }
+    .screen { aspect-ratio: 4 / 4.2; }
+    .head { font-size: 9cqw; }
+    .art { font-size: 4cqw; }
+    .grid { font-size: 4.2cqw; }
+    .stage { grid-template-columns: 1fr; height: auto; }
+    .speaker { display: none; }
+  }
+</style>

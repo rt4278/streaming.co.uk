@@ -1,0 +1,167 @@
+---
+import '@fontsource/libre-caslon-display/400.css';
+import '@fontsource/libre-caslon-text/400.css';
+import '@fontsource/libre-caslon-text/400-italic.css';
+import '@fontsource/libre-caslon-text/700.css';
+import '../styles/global.css';
+import Uses from '../components/Uses.astro';
+import { FORM_ENDPOINT } from '../config';
+
+const title = 'streaming.co.uk and streaming.uk for sale as a pair';
+const description = 'Acquire streaming.co.uk together with streaming.uk: one everyday word that names a whole market, in both UK extensions. Offers invited.';
+const ready = FORM_ENDPOINT !== '';
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#17309f" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="cover">
+      <nav aria-label="Sections">
+        <span>Private sale</span>
+        <ul>
+          <li><a href="#why">The names</a></li>
+          <li><a href="#uses">Uses</a></li>
+          <li><a href="#particulars">Particulars</a></li>
+          <li><a href="#offer">Make an offer</a></li>
+        </ul>
+      </nav>
+      <div class="cover-body">
+        <h1>
+          <span>streaming<em>.co.uk</em></span>
+          <span class="visually-hidden"> and </span>
+          <span>streaming<em>.uk</em></span>
+        </h1>
+        <div class="cover-foot">
+          <p>One lot, two names. The word for how the world now watches and listens, in both UK extensions, sold together.</p>
+          <a class="button" href="#offer">Make an offer</a>
+        </div>
+      </div>
+      <p class="colophon">
+        <span>streaming.co.uk registered 2003</span>
+        <span>streaming.uk registered 2014</span>
+        <span>Both renewed to 2030</span>
+      </p>
+    </header>
+
+    <main id="main">
+      <section id="why" class="leaf">
+        <h2>A name that needs no explaining</h2>
+        <div class="essay">
+          <p class="lede">Most brands spend years teaching people what their name means. This one is already understood: streaming is what people do when they watch a match, a film or a lecture, or listen to the radio, over the internet.</p>
+          <div>
+            <p><strong>It names the category.</strong> A business on this address does not sit within the market in the customer's mind. It sounds like the market.</p>
+            <p><strong>It is one plain word.</strong> Nine letters, no hyphen, no number, no invented spelling. Say it aloud once and it can be typed.</p>
+            <p><strong>It is not tied to one product.</strong> Video, audio, live events, hardware, broadband, reviews or software can all live here, so the name keeps its worth if a business changes direction.</p>
+          </div>
+        </div>
+
+        <h3>Why the pair matters</h3>
+        <dl class="pair">
+          <div>
+            <dt>streaming<em>.co.uk</em></dt>
+            <dd>The long-established British address. Registered in February 2003, and the natural home for a UK website.</dd>
+          </div>
+          <div>
+            <dt>streaming<em>.uk</em></dt>
+            <dd>The short form, suited to email, apps and advertising. Because it transfers with the .co.uk, a competitor cannot hold the twin of your brand.</dd>
+          </div>
+        </dl>
+        <p class="addresses" aria-label="Example email addresses">hello@streaming.uk<br />sport@streaming.co.uk<br />yourname@streaming.uk</p>
+      </section>
+
+      <section id="uses" class="leaf">
+        <h2>What could it become?</h2>
+        <p class="intro">Six businesses that could be built on the same address. These are illustrations to show the range, not existing services.</p>
+        <Uses />
+        <p class="intro">The list carries on: gaming and creator channels, places of worship, arts venues, camera and encoding equipment, or a brand campaign for any company whose customers press play.</p>
+      </section>
+
+      <section id="particulars" class="leaf">
+        <h2>Particulars of the lot</h2>
+        <table>
+          <caption class="visually-hidden">Registry details of both domains</caption>
+          <thead><tr><th scope="col">Detail</th><th scope="col">streaming<wbr />.co.uk</th><th scope="col">streaming<wbr />.uk</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First registered</th><td>17 February 2003</td><td>10 June 2014</td></tr>
+            <tr><th scope="row">Current expiry</th><td>17 February 2030</td><td>10 June 2030</td></tr>
+            <tr><th scope="row">Registrar</th><td>GoDaddy</td><td>GoDaddy</td></tr>
+            <tr><th scope="row">Length of name</th><td>9 letters</td><td>9 letters</td></tr>
+          </tbody>
+        </table>
+        <p class="source">
+          Taken from the public Nominet registry, December 2026. Check them yourself:{' '}
+          <a href="https://rdap.nominet.uk/uk/domain/streaming.co.uk">streaming.co.uk record</a>{' and '}
+          <a href="https://rdap.nominet.uk/uk/domain/streaming.uk">streaming.uk record</a>.
+        </p>
+
+        <h3>Terms of sale</h3>
+        <ul class="terms">
+          <li>The two domain names are offered together and transfer together.</li>
+          <li>The sale is of the domain names. No business, website content, trade mark or traffic is included or promised.</li>
+          <li>There is no published price. Each offer is considered privately, and the owner is not bound to accept the highest or any offer.</li>
+          <li>Nothing is binding until both sides agree it in writing. Transfer follows receipt of cleared funds.</li>
+        </ul>
+      </section>
+
+      <section id="offer" class="slip-wrap">
+        <div>
+          <h2>Make your offer</h2>
+          <p>Offers are invited for the pair. Tell us who you are and what you would pay. Your details are used only to respond to your enquiry.</p>
+        </div>
+        <form class="slip" action={ready ? FORM_ENDPOINT : undefined} method="post">
+          <input type="hidden" name="_subject" value="Offer for streaming.co.uk and streaming.uk" />
+          <p class="trap" aria-hidden="true"><label>Leave empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+          <label>Your name<input name="name" autocomplete="name" required /></label>
+          <label><span>Organisation <small>optional</small></span><input name="organisation" autocomplete="organization" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Your offer in pounds sterling<input name="offer_gbp" inputmode="numeric" required /></label>
+          <label class="wide"><span>Anything we should know <small>optional</small></span><textarea name="message" rows="4"></textarea></label>
+          <div class="wide send">
+            <button class="button" type="submit" disabled={!ready}>Send offer</button>
+            <p role="status" aria-live="polite">{ready ? '' : 'The offer form is not connected yet. Please check back shortly.'}</p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>streaming.co.uk and streaming.uk, offered together by private sale.</p>
+      <a href="#main">Back to the top</a>
+    </footer>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>('.slip')!;
+      const button = form.querySelector('button')!;
+      const status = form.querySelector('[role="status"]')!;
+      form.addEventListener('submit', async (e) => {
+        if (!form.getAttribute('action')) return e.preventDefault();
+        e.preventDefault();
+        button.disabled = true;
+        status.textContent = 'Sending your offer…';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          status.textContent = 'Offer sent. Thank you, we will reply to the email address you gave.';
+        } catch {
+          status.textContent = 'Your offer was not sent. Check your connection and press Send offer again.';
+        }
+        button.disabled = false;
+      });
+    </script>
+  </body>
+</html>
